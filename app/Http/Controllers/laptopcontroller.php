@@ -10,19 +10,27 @@ class laptopcontroller extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $items = laptop::all();
+    public function index(Request $request)
+{
+    $search = $request->input('search');
 
-        return view('laptops.index', compact('items'));
-    }
+    $items = laptop::query()
+        ->when($search, function ($query) use ($search) {
+            $query->where('brand', 'like', '%' . $search . '%')
+                ->orWhere('model', 'like', '%' . $search . '%')
+                ->orWhere('serial_number', 'like', '%' . $search . '%');
+        })
+        ->get();
+
+    return view('laptop.index', compact('items'));
+}
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        return view('laptops.create');
+        return view('laptop.create');
     }
 
     /**

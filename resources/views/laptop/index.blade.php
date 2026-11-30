@@ -4,19 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laptop Inventory</title>
-    <script src="https://tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100 text-gray-900 min-h-screen p-8">
     <div class="max-w-5xl mx-auto bg-white shadow-sm rounded-lg p-6">
         <div class="flex items-center justify-between mb-6">
             <h1 class="text-2xl font-bold">Laptop Inventory</h1>
-            <a href="{{ route('laptop.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm font-medium">
+            <a href="{{ route('laptops.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm font-medium">
                 Add Laptop
             </a>
         </div>
 
+<form method="GET" action="{{ url()->current() }}" class="flex gap-3 mb-6">
+
+    <input
+        type="text"
+        name="search"
+        value="{{ request('search') }}"
+        placeholder="Search brand, model, or serial number"
+        class="border border-gray-300 rounded px-4 py-2 flex-1"
+    >
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+        Search
+    </button>
+
+    <a href="{{ url()->current() }}" class="bg-gray-200 px-4 py-2 rounded">
+        Clear
+    </a>
+
+</form>
+
         @if($items->isEmpty())
-            <p class="text-gray-500">No laptops found in the database.</p>
+    <p class="text-gray-500">
+        {{ request('search') ? 'No laptops match your search.' : 'No laptops found in the database.' }}
+    </p>
         @else
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-left text-sm">

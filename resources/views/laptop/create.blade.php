@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Laptop</title>
-    <script src="https://tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100 text-gray-900 min-h-screen p-8">
     <div class="max-w-xl mx-auto bg-white shadow-sm rounded-lg p-6">
         <div class="flex items-center justify-between mb-6">
             <h1 class="text-2xl font-bold">Add a New Laptop</h1>
-            <a href="{{ route('laptop.index') }}" class="text-sm text-gray-600 hover:underline">
+            <a href="{{ route('laptops.index') }}" class="text-sm text-gray-600 hover:underline">
                 &larr; Back to Inventory
             </a>
         </div>
@@ -25,7 +25,7 @@
             </div>
         @endif
 
-        <form action="{{ route('laptop.store') }}" method="POST" class="space-y-4">
+        <form action="{{ route('laptops.store') }}" method="POST" class="space-y-4">
             @csrf
 
             <div>
@@ -65,7 +65,7 @@
                 <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm font-medium">
                     Save Laptop
                 </button>
-                <a href="{{ route('laptop.index') }}" class="text-sm text-gray-600 hover:underline">
+                <a href="{{ route('laptops.index') }}" class="text-sm text-gray-600 hover:underline">
                     Cancel
                 </a>
             </div>

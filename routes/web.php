@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\RentalController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LaptopController;
 
 Route::view('/', 'welcome')->name('home');
 
@@ -9,7 +10,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
-    Route::resource('laptops', RentalController::class);
+    Route::resource('laptops', LaptopController::class);
 
     
     Route::get('/rentals', [RentalController::class, 'index'])
