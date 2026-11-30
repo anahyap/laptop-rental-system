@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Laptop;
 use App\Models\Rental;
 use Illuminate\Http\Request;
+use App\Services\RentalService;
 
 class RentalController extends Controller
 {
@@ -35,7 +36,7 @@ class RentalController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, RentalService $rentalService)
     {
         $validated = $request->validate([
             'laptop_id' => ['required', 'exists:laptops,id'],
@@ -47,7 +48,7 @@ class RentalController extends Controller
         $laptop = Laptop::findOrFail($validated['laptop_id']);
 
         // Check whether the laptop is available
-        if (! $laptop->is_available) {
+       if (! $rentalService->isAvailable($laptop)) {
             return back()
                 ->withErrors(['laptop_id' => 'This laptop is unavailable.'])
                 ->withInput();
