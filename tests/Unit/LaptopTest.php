@@ -16,7 +16,7 @@ test('laptops index page displays available laptops', function () {
         'daily_rate' => 45.00,
         'is_available' => true,
     ]);
-  LaptopInventory::create([
+    LaptopInventory::create([
         'brand' => 'Lenovo',
         'model' => 'ThinkPad X1',
         'serial_number' => 'SN-2002',
@@ -55,7 +55,7 @@ test('laptops can be searched by brand or model', function () {
         'daily_rate' => 30.00,
         'is_available' => true,
     ]);
- 
+
     LaptopInventory::create([
         'brand' => 'Dell',
         'model' => 'Latitude 5540',
