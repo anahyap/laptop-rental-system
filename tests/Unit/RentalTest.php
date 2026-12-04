@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-test('guests cannot access rentals', function () {
+test('guests are redirected to login when accessing rentals', function () {
     $this->get('/rentals')->assertRedirect('/login');
 });
 
@@ -22,8 +22,8 @@ test('authenticated user can create a rental', function () {
 
     $response = $this->actingAs($user)->post('/rentals', [
         'laptop_id' => $laptop->id,
-        'start_date' => '2026-12-01',
-        'end_date' => '2026-12-05',
+        'start_date' => now()->addDay()->toDateString(),
+        'end_date' => now()->addDays(4)->toDateString(),
     ]);
 
     $response->assertRedirect();

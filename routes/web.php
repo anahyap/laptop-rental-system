@@ -44,14 +44,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->get();
 
         return view('rentals.index', compact('rentals'));
+
     })->name('rentals.index');
 
     // The rest of the rental routes still use the controller, since they have validation logic
+
     Route::get('/rentals/create', [RentalController::class, 'create'])->name('rentals.create');
+
     Route::post('/rentals', [RentalController::class, 'store'])->name('rentals.store');
+
     Route::get('/rentals/{rental}/edit', [RentalController::class, 'edit'])->name('rentals.edit');
+
     Route::put('/rentals/{rental}', [RentalController::class, 'update'])->name('rentals.update');
+
     Route::delete('/rentals/{rental}', [RentalController::class, 'destroy'])->name('rentals.destroy');
+
+    //USER ROUTES:
+
+//    Route::
 });
 
 require __DIR__.'/settings.php';
