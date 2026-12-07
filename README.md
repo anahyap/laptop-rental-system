@@ -16,18 +16,18 @@ Set up unit tests for the application services.
 
 # Inside tests folder
 
-I set up an _Inventory Test_, called InventoryTest.php, which uses the Laptop model inside of the main App file to make sure that the laptop inventory index loads correctly.
+Set up an _Inventory Test_, called InventoryTest.php, which uses the Laptop model inside of the main App file to make sure that the laptop inventory index loads correctly.
 If it does, the response I set up is a $this->get('/laptops'); response so to take the user to the ('/laptops'); file, and pulls out a (200) HTTP response.
 
 # Inside the tests folder inside the Unit folder:
 
-I set up a _LaptopTest_, which includes the inventory.
-I set up a _RentalTest_, which includes the start date, and the end date of the rentals.
+set up a _LaptopTest_, which includes the inventory.
+set up a _RentalTest_, which includes the start date, and the end date of the rentals.
 
 # Inside the tests folder inside the Feature folder:
 
-I set up a _Search.php_ file so that way customers can easily search the website.
-I also set up a Dashboard test file so that way i could test the usability of the dashboard.
+Set up a _Search.php_ file so that way customers can easily search the website.
+Set up a Dashboard test file so that way i could test the usability of the dashboard.
 
 # Inside the feature folder there is an Auth folder that includes:
 
