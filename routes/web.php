@@ -59,9 +59,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::delete('/rentals/{rental}', [RentalController::class, 'destroy'])->name('rentals.destroy');
 
-    //USER ROUTES:
+    // USER ROUTES:
 
-//    Route::
+    //    Route::
 });
 
 require __DIR__.'/settings.php';

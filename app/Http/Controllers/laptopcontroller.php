@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\laptop;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-  
 
 class laptopcontroller extends Controller
 {
@@ -14,7 +13,7 @@ class laptopcontroller extends Controller
      */
     public function index(): View
     {
-        $items = Laptop::all();
+        $items = laptop::all();
 
         return view('laptops.index', compact('items'));
     }
@@ -40,7 +39,7 @@ class laptopcontroller extends Controller
             'is_available' => 'required|boolean',
         ]);
 
-        Laptop::create($validated);
+        laptop::create($validated);
 
         return redirect()->route('laptops.index');
     }
@@ -48,7 +47,7 @@ class laptopcontroller extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Laptop $laptop): View
+    public function show(laptop $laptop): View
     {
         return view('laptops.show', compact('laptop'));
     }
@@ -56,7 +55,7 @@ class laptopcontroller extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Laptop $laptop): View
+    public function edit(laptop $laptop): View
     {
         /** @var view-string $view */
         $view = 'laptops.edit';
@@ -67,7 +66,7 @@ class laptopcontroller extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Laptop $laptop): RedirectResponse
+    public function update(Request $request, laptop $laptop): RedirectResponse
     {
         $validated = $request->validate([
             'brand' => 'required|string',
@@ -85,7 +84,7 @@ class laptopcontroller extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Laptop $laptop): RedirectResponse
+    public function destroy(laptop $laptop): RedirectResponse
     {
         $laptop->delete();
 
