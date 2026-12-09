@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim AS node_base
 
-FROM php:8.3-apache
+FROM php:8.5-apache
 
 # 1. Copy Node.js 22 & npm directly from the official Node image
 COPY --from=node_base /usr/local/bin/ /usr/local/bin/
