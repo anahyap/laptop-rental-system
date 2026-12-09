@@ -5,14 +5,18 @@ RUN apt-get update && apt-get install -y \
     git \
     curl \
     unzip \
+    ca-certificates \
+    gnupg \
     libzip-dev \
     libpng-dev \
     libonig-dev \
     libxml2-dev \
     libsqlite3-dev \
     && docker-php-ext-install pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip \
-    && curl -fsSL https://nodesource.com | bash - \
-    && apt-get install -y nodejs \
+    && mkdir -p /etc/apt/keyrings \
+    && curl -fsSL https://nodesource.com | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://nodesource.com nodistro main" | tee /etc/apt/sources.list.d/nodesource.list \
+    && apt-get update && apt-get install -y nodejs \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 2. Install Composer
