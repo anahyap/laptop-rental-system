@@ -54,12 +54,14 @@ class RentalController extends Controller
                 ->withInput();
         }
 
-        // Check for overlapping rental dates
-        $overlap = Rental::where('laptop_id', $laptop->id)
-            ->whereIn('status', ['pending', 'approved', 'active'])
-            ->where('start_date', '<=', $validated['end_date'])
-            ->where('end_date', '>=', $validated['start_date'])
-            ->exists();
+        
+// Check for overlapping rental dates
+$overlap = $rentalService->hasDateConflict(
+    $laptop->id,
+    $validated['start_date'],
+    $validated['end_date']
+);
+
 
         if ($overlap) {
             return back()
@@ -106,7 +108,11 @@ class RentalController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Rental $rental)
+    public function update(
+    Request $request,
+    Rental $rental,
+    RentalService $rentalService
+)
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -117,12 +123,14 @@ class RentalController extends Controller
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
         ]);
 
-        $overlap = Rental::where('laptop_id', $rental->laptop_id)
-            ->where('id', '!=', $rental->id)
-            ->whereIn('status', ['pending', 'approved', 'active'])
-            ->where('start_date', '<=', $validated['end_date'])
-            ->where('end_date', '>=', $validated['start_date'])
-            ->exists();
+        
+$overlap = $rentalService->hasDateConflict(
+    $rental->laptop_id,
+    $validated['start_date'],
+    $validated['end_date'],
+    $rental->id
+);
+
 
         if ($overlap) {
             return back()

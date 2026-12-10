@@ -31,3 +31,30 @@ test('rental service checks mocked laptop availability', function () {
 
     expect($service->isAvailable($laptop))->toBeTrue();
 });
+
+
+test('overlapping rental dates are detected', function () {
+    $service = new RentalService();
+
+    $result = $service->datesOverlap(
+        '2026-12-10',
+        '2026-12-15',
+        '2026-12-12',
+        '2026-12-17'
+    );
+
+    expect($result)->toBeTrue();
+});
+
+test('non overlapping rental dates are allowed', function () {
+    $service = new RentalService();
+
+    $result = $service->datesOverlap(
+        '2026-12-10',
+        '2026-12-15',
+        '2026-12-16',
+        '2026-12-20'
+    );
+
+    expect($result)->toBeFalse();
+});
