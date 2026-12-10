@@ -59,3 +59,35 @@ test('empty search displays all laptops', function () {
         ->assertSee('Latitude')
         ->assertSee('MacBook Pro');
 });
+
+
+test('users can search laptops using part of a brand name', function () {
+    $this->get('/laptops?search=Del')
+        ->assertOk()
+        ->assertSee('Latitude')
+        ->assertDontSee('MacBook Pro');
+});
+
+test('users can search laptops using lowercase text', function () {
+    $this->get('/laptops?search=dell')
+        ->assertOk()
+        ->assertSee('Latitude')
+        ->assertDontSee('MacBook Pro');
+});
+
+test('search returns all laptops when multiple records match', function () {
+    Laptop::create([
+        'brand' => 'Dell',
+        'model' => 'Inspiron',
+        'serial_number' => 'DL002',
+        'daily_rate' => 30,
+        'is_available' => true,
+    ]);
+
+    $this->get('/laptops?search=Dell')
+        ->assertOk()
+        ->assertSee('Latitude')
+        ->assertSee('Inspiron')
+        ->assertDontSee('MacBook Pro');
+});
+
