@@ -67,9 +67,12 @@
             "npm run types:check",
             "@test"
         ],
-        "types:check": [
-            "phpstan analyse"
+                        "types:check": [
+            "@php -r \"if (str_contains(__DIR__, chr(10))) { passthru('rsync -a --delete --exclude=.git --exclude=node_modules ./ /tmp/milestone-6/ && cd /tmp/milestone-6 && env -i PATH=\\\"\\$PATH\\\" HOME=/tmp php vendor/bin/phpstan analyse --memory-limit=512M', \\$c); exit(\\$c); } passthru('php vendor/bin/phpstan analyse --memory-limit=512M', \\$c); exit(\\$c);\""
         ],
+
+
+
         "test": [
             "@php artisan config:clear --ansi",
             "@lint:check",

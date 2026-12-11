@@ -22,10 +22,11 @@ test('authenticated user can create a rental', function () {
 
     $response = $this->actingAs($user)->post('/rentals', [
         'laptop_id' => $laptop->id,
-        'start_date' => '2026-12-01',
-        'end_date' => '2026-12-05',
+        'start_date' => now()->addDay()->toDateString(),
+        'end_date' => now()->addDays(5)->toDateString(),
     ]);
 
+    $response->assertSessionHasNoErrors();
     $response->assertRedirect();
     $this->assertDatabaseHas('rentals', [
         'user_id' => $user->id,
