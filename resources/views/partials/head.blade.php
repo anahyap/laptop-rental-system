@@ -11,5 +11,9 @@
 
 @fonts
 
+<<<<<<< HEAD
 @vite(['resources/css/app.css', 'resources/js/app.tsx'])
+=======
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 @fluxAppearance

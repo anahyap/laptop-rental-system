@@ -1,7 +1,13 @@
 <?php
 
 use App\Concerns\ProfileValidationRules;
+<<<<<<< HEAD
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+=======
+/* @chisel-email-verification */
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+/* @end-chisel-email-verification */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -44,6 +50,10 @@ new #[Title('Profile settings')] class extends Component {
         Flux::toast(variant: 'success', text: __('Profile updated.'));
     }
 
+<<<<<<< HEAD
+=======
+    /* @chisel-email-verification */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     /**
      * Send an email verification notification to the current user.
      */
@@ -74,6 +84,10 @@ new #[Title('Profile settings')] class extends Component {
         return ! Auth::user() instanceof MustVerifyEmail
             || (Auth::user() instanceof MustVerifyEmail && Auth::user()->hasVerifiedEmail());
     }
+<<<<<<< HEAD
+=======
+    /* @end-chisel-email-verification */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 }; ?>
 
 <section class="w-full">
@@ -88,6 +102,10 @@ new #[Title('Profile settings')] class extends Component {
             <div>
                 <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
 
+<<<<<<< HEAD
+=======
+                {{-- @chisel-email-verification --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
                 @if ($this->hasUnverifiedEmail)
                     <div>
                         <flux:text class="mt-4">
@@ -105,6 +123,10 @@ new #[Title('Profile settings')] class extends Component {
                         @endif
                     </div>
                 @endif
+<<<<<<< HEAD
+=======
+                {{-- @end-chisel-email-verification --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
             </div>
 
             <div class="flex items-center gap-4">
@@ -117,8 +139,18 @@ new #[Title('Profile settings')] class extends Component {
             </div>
         </form>
 
+<<<<<<< HEAD
         @if ($this->showDeleteUser)
             <livewire:pages::settings.delete-user-form />
         @endif
+=======
+        {{-- @chisel-email-verification --}}
+        @if ($this->showDeleteUser)
+        {{-- @end-chisel-email-verification --}}
+            <livewire:pages::settings.delete-user-form />
+        {{-- @chisel-email-verification --}}
+        @endif
+        {{-- @end-chisel-email-verification --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     </x-pages::settings.layout>
 </section>

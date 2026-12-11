@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 use App\Http\Controllers\RentalController;
 use App\Models\Laptop;
 use App\Models\Rental;
@@ -52,6 +53,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/rentals/{rental}/edit', [RentalController::class, 'edit'])->name('rentals.edit');
     Route::put('/rentals/{rental}', [RentalController::class, 'update'])->name('rentals.update');
     Route::delete('/rentals/{rental}', [RentalController::class, 'destroy'])->name('rentals.destroy');
+=======
+use App\Http\Controllers\laptopcontroller;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [laptopcontroller::class, 'index'])->name('home');
+Route::resource('laptop', laptopcontroller::class);
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::view('dashboard', 'dashboard')->name('dashboard');
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 });
 
 require __DIR__.'/settings.php';

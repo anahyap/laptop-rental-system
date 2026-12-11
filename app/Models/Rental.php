@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Rental extends Model
@@ -52,4 +53,28 @@ class Rental extends Model
     {
         return $this->belongsTo(User::class);
     }
+=======
+
+class Rental extends Model
+{
+    
+protected $fillable = [
+    'user_id',
+    'laptop_id',
+    'start_date',
+    'end_date',
+    'status'
+];
+
+public function user()
+{
+    return $this->belongsTo(User::class);
+}
+
+public function laptop()
+{
+    return $this->belongsTo(Laptop::class);
+}
+
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 }

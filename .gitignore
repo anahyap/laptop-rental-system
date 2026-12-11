@@ -1,5 +1,8 @@
 /.phpunit.cache
+<<<<<<< HEAD
 /bootstrap/ssr
+=======
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json
@@ -7,11 +10,15 @@
 /public/storage
 /storage/*.key
 /storage/pail
+<<<<<<< HEAD
 /resources/js/actions
 /resources/js/routes
 /resources/js/wayfinder
 /vendor
 .DS_Store
+=======
+/vendor
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 .env
 .env.backup
 .env.production

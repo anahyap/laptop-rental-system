@@ -10,6 +10,7 @@
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
+<<<<<<< HEAD
           <flux:sidebar.nav>
     <flux:sidebar.group :heading="__('Platform')" class="grid">
         <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
@@ -26,6 +27,15 @@
     </flux:sidebar.group>
 </flux:sidebar.nav>
 
+=======
+            <flux:sidebar.nav>
+                <flux:sidebar.group :heading="__('Platform')" class="grid">
+                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                        {{ __('Dashboard') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+            </flux:sidebar.nav>
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 
             <flux:spacer />
 

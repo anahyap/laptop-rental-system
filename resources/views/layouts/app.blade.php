@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @props(['title' => 'Laptop Rentals'])
 
 <!DOCTYPE html>
@@ -49,3 +50,10 @@
     </main>
 </body>
 </html>
+=======
+<x-layouts::app.sidebar :title="$title ?? null">
+    <flux:main>
+        {{ $slot }}
+    </flux:main>
+</x-layouts::app.sidebar>
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66

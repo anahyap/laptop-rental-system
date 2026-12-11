@@ -7,6 +7,10 @@
 
         <x-auth-session-status class="text-center" :status="session('status')" />
 
+<<<<<<< HEAD
+=======
+        {{-- @chisel-passkeys --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         <x-passkey-verify
             options-route="passkey.confirm-options"
             submit-route="passkey.confirm"
@@ -14,6 +18,10 @@
             :loading-label="__('Confirming...')"
             :separator="__('Or confirm with password')"
         />
+<<<<<<< HEAD
+=======
+        {{-- @end-chisel-passkeys --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 
         <form method="POST" action="{{ route('password.confirm.store') }}" class="flex flex-col gap-6">
             @csrf

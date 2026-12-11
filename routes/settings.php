@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Auth\Middleware\RequirePassword;
@@ -26,9 +27,36 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
 });
 
+=======
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth'])->group(function () {
+    Route::redirect('settings', 'settings/profile');
+
+    Route::livewire('settings/profile', 'pages::settings.profile')->name('profile.edit');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::livewire('settings/appearance', 'pages::settings.appearance')->name('appearance.edit');
+
+    Route::livewire('settings/security', 'pages::settings.security')
+        /* @chisel-password-confirmation */
+        ->middleware([
+            'password.confirm',
+        ])
+        /* @end-chisel-password-confirmation */
+        ->name('security.edit');
+});
+
+/* @chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 Route::get('.well-known/passkey-endpoints', function () {
     return response()->json([
         'enroll' => route('security.edit'),
         'manage' => route('security.edit'),
     ]);
 })->name('well-known.passkeys');
+<<<<<<< HEAD
+=======
+/* @end-chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66

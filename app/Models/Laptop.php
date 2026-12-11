@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Laptop extends Model
@@ -27,4 +28,23 @@ class Laptop extends Model
     {
         return $this->hasMany(Rental::class);
     }
+=======
+
+class Laptop extends Model
+{
+    
+protected $fillable = [
+    'brand',
+    'model',
+    'serial_number',
+    'daily_rate',
+    'is_available'
+];
+
+public function rentals()
+{
+    return $this->hasMany(Rental::class);
+}
+
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 }

@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Blade;
+=======
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -24,7 +27,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+<<<<<<< HEAD
         Blade::anonymousComponentPath(resource_path('views/layouts'), 'layouts');
+=======
+        $this->configureDefaults();
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     }
 
     /**

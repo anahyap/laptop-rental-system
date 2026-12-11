@@ -30,9 +30,17 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+<<<<<<< HEAD
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+=======
+            /* @chisel-2fa */
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
+            /* @end-chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         ];
     }
 
@@ -46,6 +54,10 @@ class UserFactory extends Factory
         ]);
     }
 
+<<<<<<< HEAD
+=======
+    /* @chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     /**
      * Indicate that the model has two-factor authentication configured.
      */
@@ -57,4 +69,8 @@ class UserFactory extends Factory
             'two_factor_confirmed_at' => now(),
         ]);
     }
+<<<<<<< HEAD
+=======
+    /* @end-chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 }

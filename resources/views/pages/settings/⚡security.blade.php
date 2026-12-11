@@ -9,9 +9,19 @@ use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+<<<<<<< HEAD
 use Laravel\Passkeys\Actions\DeletePasskey;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
+=======
+/* @chisel-passkeys */
+use Laravel\Passkeys\Actions\DeletePasskey;
+use Livewire\Attributes\Locked;
+/* @end-chisel-passkeys */
+/* @chisel-2fa */
+use Livewire\Attributes\On;
+/* @end-chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 
 new #[Title('Security settings')] class extends Component {
     use PasswordValidationRules;
@@ -20,12 +30,22 @@ new #[Title('Security settings')] class extends Component {
     public string $password = '';
     public string $password_confirmation = '';
 
+<<<<<<< HEAD
+=======
+    /* @chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     public bool $canManageTwoFactor;
 
     public bool $twoFactorEnabled;
 
     public bool $requiresConfirmation;
+<<<<<<< HEAD
 
+=======
+    /* @end-chisel-2fa */
+
+    /* @chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     #[Locked]
     public bool $canManagePasskeys;
 
@@ -39,12 +59,20 @@ new #[Title('Security settings')] class extends Component {
 
     #[Locked]
     public string $deletingPasskeyName = '';
+<<<<<<< HEAD
+=======
+    /* @end-chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 
     /**
      * Mount the component.
      */
     public function mount(DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void
     {
+<<<<<<< HEAD
+=======
+        /* @chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         $this->canManageTwoFactor = Features::canManageTwoFactorAuthentication();
 
         if ($this->canManageTwoFactor) {
@@ -55,12 +83,22 @@ new #[Title('Security settings')] class extends Component {
             $this->twoFactorEnabled = auth()->user()->hasEnabledTwoFactorAuthentication();
             $this->requiresConfirmation = Features::optionEnabled(Features::twoFactorAuthentication(), 'confirm');
         }
+<<<<<<< HEAD
 
+=======
+        /* @end-chisel-2fa */
+
+        /* @chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         $this->canManagePasskeys = Features::canManagePasskeys();
 
         if ($this->canManagePasskeys) {
             $this->loadPasskeys();
         }
+<<<<<<< HEAD
+=======
+        /* @end-chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     }
 
     /**
@@ -88,6 +126,10 @@ new #[Title('Security settings')] class extends Component {
         Flux::toast(variant: 'success', text: __('Password updated.'));
     }
 
+<<<<<<< HEAD
+=======
+    /* @chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     /**
      * Load the user's passkeys.
      */
@@ -145,7 +187,13 @@ new #[Title('Security settings')] class extends Component {
         $this->deletingPasskeyId = null;
         $this->deletingPasskeyName = '';
     }
+<<<<<<< HEAD
 
+=======
+    /* @end-chisel-passkeys */
+
+    /* @chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     /**
      * Handle the two-factor authentication enabled event.
      */
@@ -164,6 +212,10 @@ new #[Title('Security settings')] class extends Component {
 
         $this->twoFactorEnabled = false;
     }
+<<<<<<< HEAD
+=======
+    /* @end-chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 }; ?>
 
 <section class="w-full">
@@ -207,6 +259,10 @@ new #[Title('Security settings')] class extends Component {
             </div>
         </form>
 
+<<<<<<< HEAD
+=======
+        {{-- @chisel-2fa --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         @if ($canManageTwoFactor)
             <section class="mt-12">
                 <flux:heading>{{ __('Two-factor authentication') }}</flux:heading>
@@ -251,7 +307,13 @@ new #[Title('Security settings')] class extends Component {
                 </div>
             </section>
         @endif
+<<<<<<< HEAD
 
+=======
+        {{-- @end-chisel-2fa --}}
+
+        {{-- @chisel-passkeys --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         @if ($canManagePasskeys)
             <section class="mt-12">
                 <flux:heading>{{ __('Passkeys') }}</flux:heading>
@@ -306,8 +368,15 @@ new #[Title('Security settings')] class extends Component {
                 </div>
             </section>
         @endif
+<<<<<<< HEAD
     </x-pages::settings.layout>
 
+=======
+        {{-- @end-chisel-passkeys --}}
+    </x-pages::settings.layout>
+
+    {{-- @chisel-passkeys --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     <flux:modal
         name="delete-passkey-modal"
         class="max-w-md md:min-w-md"
@@ -338,4 +407,8 @@ new #[Title('Security settings')] class extends Component {
             </div>
         </div>
     </flux:modal>
+<<<<<<< HEAD
+=======
+    {{-- @end-chisel-passkeys --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 </section>

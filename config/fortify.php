@@ -116,8 +116,17 @@ return [
 
     'limiters' => [
         'login' => 'login',
+<<<<<<< HEAD
         'two-factor' => 'two-factor',
         'passkeys' => 'passkeys',
+=======
+        /* @chisel-2fa */
+        'two-factor' => 'two-factor',
+        /* @end-chisel-2fa */
+        /* @chisel-passkeys */
+        'passkeys' => 'passkeys',
+        /* @end-chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     ],
 
     /*
@@ -133,6 +142,10 @@ return [
 
     'views' => true,
 
+<<<<<<< HEAD
+=======
+    /* @chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     /*
     |--------------------------------------------------------------------------
     | Passkeys
@@ -148,6 +161,10 @@ return [
         'user_handle_secret' => env('PASSKEYS_USER_HANDLE_SECRET', config('app.key')),
         'timeout' => 60000,
     ],
+<<<<<<< HEAD
+=======
+    /* @end-chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
 
     /*
     |--------------------------------------------------------------------------
@@ -161,17 +178,37 @@ return [
     */
 
     'features' => [
+<<<<<<< HEAD
         Features::registration(),
         Features::resetPasswords(),
         Features::emailVerification(),
+=======
+        /* @chisel-registration */
+        Features::registration(),
+        /* @end-chisel-registration */
+        Features::resetPasswords(),
+        /* @chisel-email-verification */
+        Features::emailVerification(),
+        /* @end-chisel-email-verification */
+        /* @chisel-2fa */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,
             // 'window' => 0
         ]),
+<<<<<<< HEAD
         Features::passkeys([
             'confirmPassword' => true,
         ]),
+=======
+        /* @end-chisel-2fa */
+        /* @chisel-passkeys */
+        Features::passkeys([
+            'confirmPassword' => true,
+        ]),
+        /* @end-chisel-passkeys */
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
     ],
 
 ];

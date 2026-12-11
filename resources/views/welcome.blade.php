@@ -36,6 +36,10 @@
                             Log in
                         </a>
 
+<<<<<<< HEAD
+=======
+                        {{-- @chisel-registration --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
                         @if (Route::has('register'))
                             <a
                                 href="{{ route('register') }}"
@@ -43,6 +47,10 @@
                                 Register
                             </a>
                         @endif
+<<<<<<< HEAD
+=======
+                        {{-- @end-chisel-registration --}}
+>>>>>>> d226ccbd0c6dea1d7962d1a3e05d426a382d4a66
                     @endauth
                 </nav>
             @endif
