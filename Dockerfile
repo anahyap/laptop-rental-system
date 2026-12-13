@@ -48,7 +48,8 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 
 # 9. Expose port 80 and start Laravel + Apache
 EXPOSE 80
+
 CMD php -r "file_exists('.env') || copy('.env.example', '.env');" && \
-    php artisan key:generate --force && \
     php artisan migrate --force && \
+    php artisan db:seed --class=DemoUserSeeder --force && \
     apache2-foreground
