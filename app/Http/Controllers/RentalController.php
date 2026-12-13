@@ -4,28 +4,29 @@ namespace App\Http\Controllers;
 
 use App\Models\Laptop;
 use App\Models\Rental;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use App\Services\RentalService;
 
 class RentalController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): View
+    public function index()
     {
+
         $rentals = Rental::with('laptop')
             ->where('user_id', auth()->id())
             ->get();
 
         return view('rentals.index', compact('rentals'));
+
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): View
+    public function create()
     {
         $laptops = Laptop::where('is_available', true)->get();
 
@@ -35,31 +36,32 @@ class RentalController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, RentalService $rentalService)
     {
         $validated = $request->validate([
-            'laptop_id' => ['required', 'integer', 'exists:laptops,id'],
+            'laptop_id' => ['required', 'exists:laptops,id'],
             'start_date' => ['required', 'date', 'after_or_equal:today'],
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
         ]);
 
         // Find the selected laptop
-        /** @var Laptop $laptop */
-        $laptop = Laptop::findOrFail((int) $validated['laptop_id']);
+        $laptop = Laptop::findOrFail($validated['laptop_id']);
 
         // Check whether the laptop is available
-        if (! $laptop->is_available) {
+       if (! $rentalService->isAvailable($laptop)) {
             return back()
                 ->withErrors(['laptop_id' => 'This laptop is unavailable.'])
                 ->withInput();
         }
 
-        // Check for overlapping rental dates
-        $overlap = Rental::where('laptop_id', $laptop->id)
-            ->whereIn('status', ['pending', 'approved', 'active'])
-            ->where('start_date', '<=', $validated['end_date'])
-            ->where('end_date', '>=', $validated['start_date'])
-            ->exists();
+        
+// Check for overlapping rental dates
+$overlap = $rentalService->hasDateConflict(
+    $laptop->id,
+    $validated['start_date'],
+    $validated['end_date']
+);
+
 
         if ($overlap) {
             return back()
@@ -86,7 +88,7 @@ class RentalController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): void
+    public function show(string $id)
     {
         //
     }
@@ -94,7 +96,7 @@ class RentalController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Rental $rental): View
+    public function edit(Rental $rental)
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -106,7 +108,11 @@ class RentalController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Rental $rental): RedirectResponse
+    public function update(
+    Request $request,
+    Rental $rental,
+    RentalService $rentalService
+)
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -117,12 +123,14 @@ class RentalController extends Controller
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
         ]);
 
-        $overlap = Rental::where('laptop_id', $rental->laptop_id)
-            ->where('id', '!=', $rental->id)
-            ->whereIn('status', ['pending', 'approved', 'active'])
-            ->where('start_date', '<=', $validated['end_date'])
-            ->where('end_date', '>=', $validated['start_date'])
-            ->exists();
+        
+$overlap = $rentalService->hasDateConflict(
+    $rental->laptop_id,
+    $validated['start_date'],
+    $validated['end_date'],
+    $rental->id
+);
+
 
         if ($overlap) {
             return back()
@@ -142,7 +150,7 @@ class RentalController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Rental $rental): RedirectResponse
+    public function destroy(Rental $rental)
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
