@@ -51,5 +51,6 @@ EXPOSE 80
 
 CMD php -r "file_exists('.env') || copy('.env.example', '.env');" && \
     php artisan migrate --force && \
+    php artisan db:seed --class=DatabaseSeeder --force && \
     php artisan db:seed --class=DemoUserSeeder --force && \
     apache2-foreground

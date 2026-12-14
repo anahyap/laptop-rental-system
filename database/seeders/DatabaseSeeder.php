@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Laptop;
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,10 +15,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => bcrypt('password')]
-        );
 
         $laptops = [
             // Dell models (SN-1001 to SN-1018)
