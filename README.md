@@ -17,16 +17,19 @@ The project includes user authentication, laptop inventory management, laptop se
 ## Features
 
 ### User Authentication
+
 - User registration and login
 - Authentication-protected application routes
 - User account management
 
 ### Laptop Inventory
+
 - Laptop records containing brand, model, serial number, daily rental rate, and availability
 - Laptop inventory pages
 - Search by brand, model, or serial number
 
 ### Rental Management
+
 - Create rental reservations
 - View personal reservations
 - Update existing reservations
@@ -41,24 +44,24 @@ The project includes user authentication, laptop inventory management, laptop se
 1. Clone the GitHub repository.
 2. Install PHP dependencies:
 
-   `composer install`
+    `composer install`
 
 3. Install JavaScript dependencies:
 
-   `npm install`
+    `npm install`
 
 4. Copy the environment file:
 
-   `cp .env.example .env`
+    `cp .env.example .env`
 
 5. Generate the Laravel application key:
 
-   `php artisan key:generate`
+    `php artisan key:generate`
 
 6. Configure the database in `.env`. For local development, SQLite can be used.
 7. Run database migrations:
 
-   `php artisan migrate`
+    `php artisan migrate`
 
 8. Start the development environment using the project's configured development scripts.
 
@@ -130,7 +133,6 @@ The testing work was expanded to include:
 5. Date validation and authorization scenarios.
 6. Centralized rental conflict-checking logic within `RentalService`.
 7. Updated testing documentation and execution instructions.
-
 
 ## Testing Results
 
