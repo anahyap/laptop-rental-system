@@ -6,7 +6,7 @@ use App\Services\RentalService;
 test('available laptop can be rented', function () {
     $laptop = new Laptop(['is_available' => true]);
 
-    $service = new RentalService();
+    $service = new RentalService;
 
     expect($service->isAvailable($laptop))->toBeTrue();
 });
@@ -14,7 +14,7 @@ test('available laptop can be rented', function () {
 test('unavailable laptop cannot be rented', function () {
     $laptop = new Laptop(['is_available' => false]);
 
-    $service = new RentalService();
+    $service = new RentalService;
 
     expect($service->isAvailable($laptop))->toBeFalse();
 });
@@ -27,14 +27,13 @@ test('rental service checks mocked laptop availability', function () {
         ->once()
         ->andReturn(true);
 
-    $service = new RentalService();
+    $service = new RentalService;
 
     expect($service->isAvailable($laptop))->toBeTrue();
 });
 
-
 test('overlapping rental dates are detected', function () {
-    $service = new RentalService();
+    $service = new RentalService;
 
     $result = $service->datesOverlap(
         '2026-12-10',
@@ -47,7 +46,7 @@ test('overlapping rental dates are detected', function () {
 });
 
 test('non overlapping rental dates are allowed', function () {
-    $service = new RentalService();
+    $service = new RentalService;
 
     $result = $service->datesOverlap(
         '2026-12-10',

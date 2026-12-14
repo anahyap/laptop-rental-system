@@ -4,15 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Laptop;
 use App\Models\Rental;
-use Illuminate\Http\Request;
 use App\Services\RentalService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class RentalController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
 
         $rentals = Rental::with('laptop')
@@ -26,7 +28,7 @@ class RentalController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): View
     {
         $laptops = Laptop::where('is_available', true)->get();
 
@@ -36,7 +38,7 @@ class RentalController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, RentalService $rentalService)
+    public function store(Request $request, RentalService $rentalService): RedirectResponse
     {
         $validated = $request->validate([
             'laptop_id' => ['required', 'exists:laptops,id'],
@@ -45,23 +47,23 @@ class RentalController extends Controller
         ]);
 
         // Find the selected laptop
-        $laptop = Laptop::findOrFail($validated['laptop_id']);
+
+        /** @var Laptop $laptop */
+        $laptop = Laptop::findOrFail((int) $validated['laptop_id']);
 
         // Check whether the laptop is available
-       if (! $rentalService->isAvailable($laptop)) {
+        if (! $rentalService->isAvailable($laptop)) {
             return back()
                 ->withErrors(['laptop_id' => 'This laptop is unavailable.'])
                 ->withInput();
         }
 
-        
-// Check for overlapping rental dates
-$overlap = $rentalService->hasDateConflict(
-    $laptop->id,
-    $validated['start_date'],
-    $validated['end_date']
-);
-
+        // Check for overlapping rental dates
+        $overlap = $rentalService->hasDateConflict(
+            $laptop->id,
+            $validated['start_date'],
+            $validated['end_date']
+        );
 
         if ($overlap) {
             return back()
@@ -88,7 +90,7 @@ $overlap = $rentalService->hasDateConflict(
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): void
     {
         //
     }
@@ -96,7 +98,7 @@ $overlap = $rentalService->hasDateConflict(
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Rental $rental)
+    public function edit(Rental $rental): View
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -109,11 +111,10 @@ $overlap = $rentalService->hasDateConflict(
      * Update the specified resource in storage.
      */
     public function update(
-    Request $request,
-    Rental $rental,
-    RentalService $rentalService
-)
-    {
+        Request $request,
+        Rental $rental,
+        RentalService $rentalService
+    ): RedirectResponse {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
         }
@@ -123,14 +124,12 @@ $overlap = $rentalService->hasDateConflict(
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
         ]);
 
-        
-$overlap = $rentalService->hasDateConflict(
-    $rental->laptop_id,
-    $validated['start_date'],
-    $validated['end_date'],
-    $rental->id
-);
-
+        $overlap = $rentalService->hasDateConflict(
+            $rental->laptop_id,
+            $validated['start_date'],
+            $validated['end_date'],
+            $rental->id
+        );
 
         if ($overlap) {
             return back()
@@ -150,7 +149,7 @@ $overlap = $rentalService->hasDateConflict(
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Rental $rental)
+    public function destroy(Rental $rental): RedirectResponse
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');

@@ -47,7 +47,6 @@ test('users can search laptops by serial number', function () {
         ->assertDontSee('MacBook Pro');
 });
 
-
 test('search displays a message when no laptops match', function () {
     $this->get('/laptops?search=UnknownLaptop')
         ->assertOk()
@@ -56,14 +55,12 @@ test('search displays a message when no laptops match', function () {
         ->assertDontSee('MacBook Pro');
 });
 
-
 test('empty search displays all laptops', function () {
     $this->get('/laptops?search=')
         ->assertOk()
         ->assertSee('Latitude')
         ->assertSee('MacBook Pro');
 });
-
 
 test('users can search laptops using part of a brand name', function () {
     $this->get('/laptops?search=Del')
@@ -94,4 +91,3 @@ test('search returns all laptops when multiple records match', function () {
         ->assertSee('Inspiron')
         ->assertDontSee('MacBook Pro');
 });
-
