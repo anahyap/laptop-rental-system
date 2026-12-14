@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Laptop;
 use App\Models\Rental;
-use Illuminate\Http\Request;
 use App\Services\RentalService;
+use Illuminate\Http\Request;
 
 class RentalController extends Controller
 {
@@ -48,20 +48,18 @@ class RentalController extends Controller
         $laptop = Laptop::findOrFail($validated['laptop_id']);
 
         // Check whether the laptop is available
-       if (! $rentalService->isAvailable($laptop)) {
+        if (! $rentalService->isAvailable($laptop)) {
             return back()
                 ->withErrors(['laptop_id' => 'This laptop is unavailable.'])
                 ->withInput();
         }
 
-        
-// Check for overlapping rental dates
-$overlap = $rentalService->hasDateConflict(
-    $laptop->id,
-    $validated['start_date'],
-    $validated['end_date']
-);
-
+        // Check for overlapping rental dates
+        $overlap = $rentalService->hasDateConflict(
+            $laptop->id,
+            $validated['start_date'],
+            $validated['end_date']
+        );
 
         if ($overlap) {
             return back()
@@ -109,11 +107,10 @@ $overlap = $rentalService->hasDateConflict(
      * Update the specified resource in storage.
      */
     public function update(
-    Request $request,
-    Rental $rental,
-    RentalService $rentalService
-)
-    {
+        Request $request,
+        Rental $rental,
+        RentalService $rentalService
+    ) {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
         }
@@ -123,14 +120,12 @@ $overlap = $rentalService->hasDateConflict(
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
         ]);
 
-        
-$overlap = $rentalService->hasDateConflict(
-    $rental->laptop_id,
-    $validated['start_date'],
-    $validated['end_date'],
-    $rental->id
-);
-
+        $overlap = $rentalService->hasDateConflict(
+            $rental->laptop_id,
+            $validated['start_date'],
+            $validated['end_date'],
+            $rental->id
+        );
 
         if ($overlap) {
             return back()

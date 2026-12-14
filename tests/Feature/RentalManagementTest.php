@@ -16,7 +16,7 @@ function createTestLaptop(bool $available = true): Laptop
     return Laptop::create([
         'brand' => 'Dell',
         'model' => 'Latitude 5420',
-        'serial_number' => 'TEST-' . uniqid(),
+        'serial_number' => 'TEST-'.uniqid(),
         'daily_rate' => 25.00,
         'is_available' => $available,
     ]);
