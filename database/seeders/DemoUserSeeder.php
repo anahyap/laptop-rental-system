@@ -10,10 +10,15 @@ class DemoUserSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = env('DEMO_USER_EMAIL');
-        $password = env('DEMO_USER_PASSWORD');
+        $email = config('demo.email');
+        $password = config('demo.password');
 
-        if (! $email || ! $password) {
+        if (
+            ! is_string($email) ||
+            ! is_string($password) ||
+            $email === '' ||
+            $password === ''
+        ) {
             return;
         }
 

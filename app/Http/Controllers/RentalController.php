@@ -5,14 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Laptop;
 use App\Models\Rental;
 use App\Services\RentalService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class RentalController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
 
         $rentals = Rental::with('laptop')
@@ -26,7 +28,7 @@ class RentalController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): View
     {
         $laptops = Laptop::where('is_available', true)->get();
 
@@ -36,7 +38,7 @@ class RentalController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, RentalService $rentalService)
+    public function store(Request $request, RentalService $rentalService): RedirectResponse
     {
         $validated = $request->validate([
             'laptop_id' => ['required', 'exists:laptops,id'],
@@ -45,7 +47,9 @@ class RentalController extends Controller
         ]);
 
         // Find the selected laptop
-        $laptop = Laptop::findOrFail($validated['laptop_id']);
+
+        /** @var Laptop $laptop */
+        $laptop = Laptop::findOrFail((int) $validated['laptop_id']);
 
         // Check whether the laptop is available
         if (! $rentalService->isAvailable($laptop)) {
@@ -86,7 +90,7 @@ class RentalController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): void
     {
         //
     }
@@ -94,7 +98,7 @@ class RentalController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Rental $rental)
+    public function edit(Rental $rental): View
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -110,7 +114,7 @@ class RentalController extends Controller
         Request $request,
         Rental $rental,
         RentalService $rentalService
-    ) {
+    ): RedirectResponse {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
         }
@@ -145,7 +149,7 @@ class RentalController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Rental $rental)
+    public function destroy(Rental $rental): RedirectResponse
     {
         if ($rental->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
